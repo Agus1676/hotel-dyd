@@ -1,25 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  --color-stone-bg: #F7F7F5;
-  --color-sand-surface: #EAE4D7;
-  --color-sand-border: #DED9CE;
-  --color-charcoal: #16181D;
-  --color-slate-muted: #525866;
-  --color-petrol: #1F4E5F;
-  --color-petrol-dark: #163844;
-  --color-whatsapp: #25D366;
+  --color-stone-warm: #F2EFE9;
+  --color-navy-deep: #13262F;
+  --color-amber-warm: #D48C46;
+  --color-ink: #11181C;
+  --color-ink-muted: #4B555B;
+  --color-hairline: #D8D3C8;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: var(--color-stone-bg);
-    color: var(--color-charcoal);
+    background-color: var(--color-stone-warm);
+    color: var(--color-ink);
     overflow-x: clip;
   }
 
@@ -34,9 +32,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-petrol);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 2px solid var(--color-amber-warm);
+    outline-offset: 2px;
   }
 }
 
@@ -51,7 +48,6 @@
   }
 }
 
-/* Clean horizontal scroller for single-row mobile tabs */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
