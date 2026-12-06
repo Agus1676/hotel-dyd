@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MapPin, Menu, Phone, X } from 'lucide-react';
-import { buildWhatsappUrl, hotelData } from '../data/hotelData';
+import { useHotelData } from '../context/HotelDataContext';
+import { hotelData } from '../data/hotelData';
 import { WhatsappIcon } from './WhatsappIcon';
 
 const navLinks = [
@@ -12,7 +13,9 @@ const navLinks = [
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const whatsappHref = buildWhatsappUrl(hotelData.contact.defaultWhatsappMessage);
+  const { settings, buildWhatsappLink } = useHotelData();
+  const whatsappHref = buildWhatsappLink();
+  const phoneHref = `tel:${settings.phone.replace(/[^\d+]/g, '')}`;
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -35,7 +38,7 @@ export function Navbar() {
             href="#inicio"
             className="font-sans text-xs sm:text-sm font-bold tracking-[0.14em] text-[#0F2537] uppercase"
           >
-            {hotelData.brandName}
+            {settings.hotel_name || hotelData.brandName}
           </a>
 
           <nav className="hidden md:flex items-center gap-8" aria-label="Navegación principal">
@@ -74,7 +77,6 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Full-Screen Menu (h-dvh) */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -89,7 +91,7 @@ export function Navbar() {
           >
             <div className="flex items-center justify-between border-b border-[#FAF8F5]/15 pb-4">
               <span className="text-xs font-bold tracking-[0.14em] uppercase">
-                {hotelData.brandName}
+                {settings.hotel_name || hotelData.brandName}
               </span>
               <button
                 type="button"
@@ -127,7 +129,7 @@ export function Navbar() {
 
               <div className="grid grid-cols-2 gap-3">
                 <a
-                  href={hotelData.contact.phoneHref}
+                  href={phoneHref}
                   className="flex items-center justify-center gap-2 rounded-xl border border-[#FAF8F5]/20 px-3 py-3 text-xs font-medium text-[#FAF8F5]"
                 >
                   <Phone size={15} strokeWidth={1.8} aria-hidden="true" />

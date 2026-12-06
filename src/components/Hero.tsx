@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Users } from 'lucide-react';
-import { buildAvailabilityMessage, buildWhatsappUrl, hotelData } from '../data/hotelData';
+import { Calendar, Tag, Users } from 'lucide-react';
+import { useHotelData } from '../context/HotelDataContext';
+import { hotelData } from '../data/hotelData';
 import { WhatsappIcon } from './WhatsappIcon';
 
 function getTodayIso(): string {
@@ -18,6 +19,7 @@ function addDaysIso(isoDate: string, days: number): string {
 }
 
 export function Hero() {
+  const { settings, activePromotion, buildHeroAvailabilityLink } = useHotelData();
   const today = getTodayIso();
   const [checkIn, setCheckIn] = useState<string>(today);
   const [checkOut, setCheckOut] = useState<string>(addDaysIso(today, 2));
@@ -30,16 +32,13 @@ export function Hero() {
     }
   };
 
-  const quickConsultUrl = buildWhatsappUrl(
-    buildAvailabilityMessage({ checkIn, checkOut, guests })
-  );
+  const quickConsultUrl = buildHeroAvailabilityLink({ checkIn, checkOut, guests });
 
   return (
     <section
       id="inicio"
       className="relative flex min-h-[88svh] items-end overflow-hidden bg-[#0F2537] text-[#FAF8F5]"
     >
-      {/* Full-bleed background photograph */}
       <img
         src={hotelData.hero.image}
         alt={hotelData.hero.imageAlt}
@@ -49,14 +48,32 @@ export function Hero() {
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
 
-      {/* Subtle gradual dark overlay for crisp white text contrast */}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-t from-[#0F2537]/92 via-[#0F2537]/58 to-[#0F2537]/42"
       />
 
-      {/* Content + Integrated Quick Availability Widget */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-20 pb-10 sm:px-6 sm:pb-14 lg:px-8 lg:pb-16">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-16 pb-10 sm:px-6 sm:pb-14 lg:px-8 lg:pb-16">
+        {activePromotion && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-xl border border-[#C85A32]/50 bg-[#0F2537]/85 px-3.5 py-2 text-xs text-[#FAF8F5] backdrop-blur-md"
+          >
+            <span className="inline-flex items-center gap-1 rounded-md bg-[#C85A32] px-2 py-0.5 font-bold uppercase tracking-wider text-white">
+              <Tag size={11} aria-hidden="true" />
+              {activePromotion.descuento_texto || activePromotion.codigo_o_etiqueta || 'Promo'}
+            </span>
+            <span className="font-semibold">{activePromotion.titulo}</span>
+            {activePromotion.descripcion && (
+              <span className="hidden sm:inline text-[#FAF8F5]/75">
+                — {activePromotion.descripcion}
+              </span>
+            )}
+          </motion.div>
+        )}
+
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -68,7 +85,7 @@ export function Hero() {
           </p>
 
           <h1 className="mt-3 font-serif text-3xl font-medium leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.45rem]">
-            {hotelData.hero.headline}
+            {settings.hero_highlight || hotelData.hero.headline}
           </h1>
 
           <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#FAF8F5]/88">
@@ -76,7 +93,6 @@ export function Hero() {
           </p>
         </motion.div>
 
-        {/* Quick Availability Widget */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}

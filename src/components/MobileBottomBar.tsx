@@ -1,8 +1,9 @@
-import { buildWhatsappUrl, hotelData } from '../data/hotelData';
+import { useHotelData } from '../context/HotelDataContext';
 import { WhatsappIcon } from './WhatsappIcon';
 
 export function MobileBottomBar() {
-  const whatsappUrl = buildWhatsappUrl(hotelData.contact.defaultWhatsappMessage);
+  const { buildWhatsappLink } = useHotelData();
+  const whatsappUrl = buildWhatsappLink();
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E2DBD0] bg-[#FAF8F5]/95 px-4 py-3 backdrop-blur-md md:hidden">
