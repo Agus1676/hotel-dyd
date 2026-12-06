@@ -3,21 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hotel DYD · Necochea | Villa Díaz Vélez</title>
+    <title>Hotel DYD · Villa Díaz Vélez, Necochea | A 3 cuadras del mar</title>
     <meta
       name="description"
-      content="Hotel DYD en Calle 77 N° 314, Villa Díaz Vélez, Necochea. A 3 cuadras de la playa y a pasos de la zona comercial de calle 83. Desayuno incluido y recepción 24 hs."
+      content="Hotel DYD en Calle 77 N° 314, Villa Díaz Vélez, Necochea. A 3 cuadras de la playa y a pasos de la calle 83. Desayuno incluido todas las mañanas y recepción las 24 horas."
     />
-    <meta name="theme-color" content="#F2EFE9" />
+    <meta name="theme-color" content="#0F2537" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Hotel DYD · Villa Díaz Vélez, Necochea" />
+    <meta
+      property="og:description"
+      content="A 3 cuadras del mar y a pasos de la calle 83. Desayuno incluido, recepción 24 hs y habitaciones para parejas y familias."
+    />
+    <meta property="og:image" content="/images/hotel/hero-arquitectura.webp" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- JSON-LD Hotel Schema for Local SEO -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Hotel",
+        "name": "Hotel DYD",
+        "description": "Hotel en Villa Díaz Vélez, Necochea, a 3 cuadras de la playa y a pasos de la zona comercial de la calle 83, con desayuno incluido y atención las 24 horas.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Calle 77 N° 314",
+          "addressLocality": "Necochea",
+          "addressRegion": "Buenos Aires",
+          "postalCode": "B7630",
+          "addressCountry": "AR"
+        },
+        "telephone": "+54-2262-61-4161",
+        "checkinTime": "12:00",
+        "checkoutTime": "10:30",
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "Desayuno incluido", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Recepción 24 horas", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Wi-Fi gratuito", "value": true }
+        ]
+      }
+    </script>
   </head>
-  <body class="bg-[#F2EFE9] text-[#11181C] antialiased selection:bg-[#13262F] selection:text-[#F2EFE9]">
+  <body class="bg-[#FAF8F5] text-[#0F2537] antialiased selection:bg-[#C85A32] selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
