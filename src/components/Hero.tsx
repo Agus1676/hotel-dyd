@@ -1,163 +1,120 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Calendar, Tag, Users } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Tag } from 'lucide-react';
 import { useHotelData } from '../context/HotelDataContext';
-import { hotelData } from '../data/hotelData';
-import { WhatsappIcon } from './WhatsappIcon';
-
-function getTodayIso(): string {
-  const now = new Date();
-  const offset = now.getTimezoneOffset();
-  const local = new Date(now.getTime() - offset * 60_000);
-  return local.toISOString().split('T')[0];
-}
-
-function addDaysIso(isoDate: string, days: number): string {
-  const date = new Date(`${isoDate}T12:00:00`);
-  date.setDate(date.getDate() + days);
-  return date.toISOString().split('T')[0];
-}
 
 export function Hero() {
-  const { settings, activePromotion, buildHeroAvailabilityLink } = useHotelData();
-  const today = getTodayIso();
-  const [checkIn, setCheckIn] = useState<string>(today);
-  const [checkOut, setCheckOut] = useState<string>(addDaysIso(today, 2));
-  const [guests, setGuests] = useState<number>(2);
+  const { cms, activePromotion } = useHotelData();
+  const tabs = cms.hero_tabs;
+  const [activeTabId, setActiveTabId] = useState<string>(tabs[0]?.id ?? 'suites');
 
-  const handleCheckInChange = (value: string) => {
-    setCheckIn(value);
-    if (value && checkOut <= value) {
-      setCheckOut(addDaysIso(value, 1));
-    }
-  };
-
-  const quickConsultUrl = buildHeroAvailabilityLink({ checkIn, checkOut, guests });
+  const activeTab = tabs.find((t) => t.id === activeTabId) ?? tabs[0];
+  const displayImage = activeTab?.image || cms.hero_image;
 
   return (
-    <section
-      id="inicio"
-      className="relative flex min-h-[88svh] items-end overflow-hidden bg-[#0F2537] text-[#FAF8F5]"
-    >
-      <img
-        src={hotelData.hero.image}
-        alt={hotelData.hero.imageAlt}
-        fetchPriority="high"
-        width={1200}
-        height={896}
-        className="absolute inset-0 h-full w-full object-cover object-center"
-      />
+    <section id="inicio" className="bg-[#FAF8F5] pt-4 pb-6 sm:pt-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Framed Rounded Container (20px) */}
+        <div className="relative min-h-[520px] sm:min-h-[560px] lg:min-h-[600px] overflow-hidden rounded-[20px] bg-[#181A1B] text-[#FAF8F5]">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={displayImage}
+              src={displayImage}
+              alt={activeTab?.title || cms.hero_headline}
+              initial={{ opacity: 0.45, scale: 1.02 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0.45 }}
+              transition={{ duration: 0.45, ease: 'easeOut' }}
+              fetchPriority="high"
+              width={1440}
+              height={960}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </AnimatePresence>
 
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#0F2537]/92 via-[#0F2537]/58 to-[#0F2537]/42"
-      />
+          {/* Subtle Lateral & Bottom Vignette for Crisp Contrast */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#181A1B]/88 via-[#181A1B]/52 to-[#181A1B]/25"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#181A1B]/75 via-transparent to-transparent"
+          />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-16 pb-10 sm:px-6 sm:pb-14 lg:px-8 lg:pb-16">
-        {activePromotion && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-xl border border-[#C85A32]/50 bg-[#0F2537]/85 px-3.5 py-2 text-xs text-[#FAF8F5] backdrop-blur-md"
-          >
-            <span className="inline-flex items-center gap-1 rounded-md bg-[#C85A32] px-2 py-0.5 font-bold uppercase tracking-wider text-white">
-              <Tag size={11} aria-hidden="true" />
-              {activePromotion.descuento_texto || activePromotion.codigo_o_etiqueta || 'Promo'}
-            </span>
-            <span className="font-semibold">{activePromotion.titulo}</span>
-            {activePromotion.descripcion && (
-              <span className="hidden sm:inline text-[#FAF8F5]/75">
-                — {activePromotion.descripcion}
+          {/* Content Grid inside Framed Hero */}
+          <div className="relative z-10 flex min-h-[520px] sm:min-h-[560px] lg:min-h-[600px] flex-col justify-between p-6 sm:p-10 lg:p-14 pb-16 sm:pb-20">
+            {/* Top row: Translucent Pill + Active Promo */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                {cms.hero_badge}
               </span>
-            )}
-          </motion.div>
-        )}
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: 'easeOut' }}
-          className="max-w-3xl"
-        >
-          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF8F5]/85">
-            {hotelData.locationTag}
-          </p>
+              {activePromotion && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8A97E]/60 bg-[#181A1B]/75 px-3.5 py-1.5 text-xs font-medium text-[#FAF8F5] backdrop-blur-md">
+                  <Tag size={12} className="text-[#C8A97E]" aria-hidden="true" />
+                  <span>{activePromotion.titulo}</span>
+                </span>
+              )}
+            </div>
 
-          <h1 className="mt-3 font-serif text-3xl font-medium leading-[1.08] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.45rem]">
-            {settings.hero_highlight || hotelData.hero.headline}
-          </h1>
+            {/* Bottom row: Left Copy + Right Frosted-Glass 3-Tab Selector */}
+            <div className="mt-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#C8A97E]">
+                  {cms.hero_eyebrow}
+                </p>
 
-          <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#FAF8F5]/88">
-            {hotelData.hero.subheadline}
-          </p>
-        </motion.div>
+                <h1 className="mt-3 font-serif text-4xl font-medium leading-[1.04] text-white sm:text-5xl lg:text-[3.7rem]">
+                  {cms.hero_headline}
+                </h1>
 
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.12, ease: 'easeOut' }}
-          className="mt-8 rounded-2xl border border-[#FAF8F5]/15 bg-[#FAF8F5] p-3.5 text-[#0F2537] shadow-xl sm:p-4"
-        >
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end lg:gap-4">
-            <label className="lg:col-span-3 flex flex-col gap-1.5 rounded-xl bg-[#F1ECE4]/75 px-3.5 py-2.5">
-              <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#0F2537]/70">
-                <Calendar size={13} strokeWidth={1.8} className="text-[#C85A32]" aria-hidden="true" />
-                Fecha de ingreso
-              </span>
-              <input
-                type="date"
-                value={checkIn}
-                min={today}
-                onChange={(e) => handleCheckInChange(e.target.value)}
-                className="w-full bg-transparent text-sm font-semibold text-[#0F2537] focus:outline-none"
-              />
-            </label>
+                <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#FAF8F5]/85">
+                  {cms.hero_subheadline}
+                </p>
+              </div>
 
-            <label className="lg:col-span-3 flex flex-col gap-1.5 rounded-xl bg-[#F1ECE4]/75 px-3.5 py-2.5">
-              <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#0F2537]/70">
-                <Calendar size={13} strokeWidth={1.8} className="text-[#C85A32]" aria-hidden="true" />
-                Fecha de salida
-              </span>
-              <input
-                type="date"
-                value={checkOut}
-                min={checkIn || today}
-                onChange={(e) => setCheckOut(e.target.value)}
-                className="w-full bg-transparent text-sm font-semibold text-[#0F2537] focus:outline-none"
-              />
-            </label>
+              {/* Bottom-Right Interactive Frosted Glass 3-Tab Selector */}
+              <div className="lg:col-span-5 flex flex-col items-stretch lg:items-end">
+                <div className="w-full max-w-md rounded-2xl border border-white/20 bg-[#181A1B]/55 p-3.5 backdrop-blur-md">
+                  <div className="grid grid-cols-3 gap-1.5" role="tablist" aria-label="Destacados del hotel">
+                    {tabs.map((tab) => {
+                      const isActive = tab.id === activeTab?.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          onClick={() => setActiveTabId(tab.id)}
+                          className={`cursor-pointer rounded-xl px-2.5 py-2 text-left transition-colors ${
+                            isActive
+                              ? 'bg-white text-[#181A1B]'
+                              : 'text-white/80 hover:bg-white/10 hover:text-white'
+                          }`}
+                        >
+                          <span className="block text-[10px] font-bold tracking-widest opacity-70">
+                            {tab.code}
+                          </span>
+                          <span className="block text-xs font-semibold truncate">{tab.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
 
-            <label className="lg:col-span-2 flex flex-col gap-1.5 rounded-xl bg-[#F1ECE4]/75 px-3.5 py-2.5">
-              <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#0F2537]/70">
-                <Users size={13} strokeWidth={1.8} className="text-[#C85A32]" aria-hidden="true" />
-                Huéspedes
-              </span>
-              <select
-                value={guests}
-                onChange={(e) => setGuests(Number(e.target.value))}
-                className="w-full bg-transparent text-sm font-semibold text-[#0F2537] focus:outline-none"
-              >
-                <option value={1}>1 persona</option>
-                <option value={2}>2 personas</option>
-                <option value={3}>3 personas</option>
-                <option value={4}>4 personas</option>
-              </select>
-            </label>
-
-            <div className="lg:col-span-4 flex">
-              <a
-                href={quickConsultUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C85A32] px-5 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#A94724]"
-              >
-                <WhatsappIcon className="h-4 w-4" />
-                <span>Consultar disponibilidad</span>
-              </a>
+                  {activeTab && (
+                    <div className="mt-3 border-t border-white/15 pt-2.5 px-1">
+                      <p className="text-xs font-semibold text-[#C8A97E]">{activeTab.title}</p>
+                      <p className="mt-0.5 text-xs leading-snug text-white/85">
+                        {activeTab.description}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

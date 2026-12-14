@@ -29,6 +29,7 @@ export function RoomEditorModal({ room, nextOrder, onClose, onSaved }: RoomEdito
   const [slug, setSlug] = useState(room?.slug ?? '');
   const [descripcion, setDescripcion] = useState(room?.descripcion ?? '');
   const [capacidad, setCapacidad] = useState<number>(room?.capacidad_personas ?? 2);
+  const [metros, setMetros] = useState<number>(room?.metros_cuadrados ?? 24);
   const [camas, setCamas] = useState(room?.configuracion_camas ?? 'Matrimonial o Twin');
   const [precioArs, setPrecioArs] = useState<string>(String(room?.precio_noche_ars ?? 75000));
   const [precioUsd, setPrecioUsd] = useState<string>(
@@ -135,6 +136,7 @@ export function RoomEditorModal({ room, nextOrder, onClose, onSaved }: RoomEdito
         slug: (slug || toSlug(nombre)).trim(),
         descripcion: descripcion.trim(),
         capacidad_personas: Number(capacidad) || 2,
+        metros_cuadrados: Number(metros) || 24,
         configuracion_camas: camas.trim(),
         precio_noche_ars: Number(precioArs) || 0,
         precio_noche_usd: precioUsd.trim() ? Number(precioUsd) : null,
@@ -245,6 +247,21 @@ export function RoomEditorModal({ room, nextOrder, onClose, onSaved }: RoomEdito
                 required
                 value={capacidad}
                 onChange={(e) => setCapacidad(Number(e.target.value))}
+                className="mt-1.5 w-full rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] px-3.5 py-2.5 text-sm tabular-nums text-[#0F2537]"
+              />
+            </label>
+
+            <label className="block">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#0F2537]/70">
+                Superficie (m²)
+              </span>
+              <input
+                type="number"
+                min={8}
+                max={300}
+                required
+                value={metros}
+                onChange={(e) => setMetros(Number(e.target.value))}
                 className="mt-1.5 w-full rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] px-3.5 py-2.5 text-sm tabular-nums text-[#0F2537]"
               />
             </label>

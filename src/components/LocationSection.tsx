@@ -1,35 +1,35 @@
 import { ExternalLink, Footprints, MapPin } from 'lucide-react';
 import { useHotelData } from '../context/HotelDataContext';
-import { hotelData } from '../data/hotelData';
+import { MAPS_EMBED_URL, WALKING_REFERENCES } from '../data/hotelData';
 
 export function LocationSection() {
   const { settings } = useHotelData();
 
   return (
-    <section id="ubicacion" className="scroll-mt-16 bg-[#F1ECE4] py-16 sm:py-20 lg:py-24">
+    <section id="ubicacion" className="scroll-mt-16 border-t border-[#EAE5DC] bg-[#FAF8F5] py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C85A32]">
-                Ubicación y Entorno
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C8A97E]">
+                UBICACIÓN
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-medium text-[#0F2537] sm:text-4xl">
-                {settings.address || `${hotelData.contact.address}, ${hotelData.contact.neighborhood}`}
+              <h2 className="mt-2 font-serif text-3xl font-medium text-[#181A1B] sm:text-4xl">
+                {settings.address}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#0F2537]/80">
-                En el sector más cómodo de Necochea para dejar el auto y recorrer caminando la playa, la peatonal y el parque.
+              <p className="mt-3 text-sm leading-relaxed text-[#5C6266]">
+                En Villa Díaz Vélez, a pasos de la playa y de la peatonal comercial de la Calle 83.
               </p>
 
-              <ul className="mt-6 divide-y divide-[#E2DBD0] border-y border-[#E2DBD0]">
-                {hotelData.walkingReferences.map((ref) => (
+              <ul className="mt-6 divide-y divide-[#EAE5DC] border-y border-[#EAE5DC]">
+                {WALKING_REFERENCES.map((ref) => (
                   <li key={ref.place} className="flex items-start justify-between gap-4 py-4">
                     <div>
-                      <p className="text-sm font-semibold text-[#0F2537]">{ref.place}</p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-[#0F2537]/75">{ref.detail}</p>
+                      <p className="text-sm font-semibold text-[#181A1B]">{ref.place}</p>
+                      <p className="mt-0.5 text-xs text-[#5C6266]">{ref.detail}</p>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#FAF8F5] border border-[#E2DBD0] px-2.5 py-1 text-xs font-semibold text-[#0F2537]">
-                      <Footprints size={13} strokeWidth={1.7} className="text-[#C85A32]" aria-hidden="true" />
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#EAE5DC] bg-white px-2.5 py-1 text-xs font-semibold text-[#181A1B]">
+                      <Footprints size={12} className="text-[#C8A97E]" aria-hidden="true" />
                       {ref.time}
                     </span>
                   </li>
@@ -39,23 +39,23 @@ export function LocationSection() {
 
             <div className="mt-6">
               <a
-                href={hotelData.maps.googleMapsUrl}
+                href={settings.google_maps_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0F2537] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C85A32]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#181A1B] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2C3033]"
               >
-                <MapPin size={16} strokeWidth={1.8} aria-hidden="true" />
+                <MapPin size={15} aria-hidden="true" />
                 <span>Abrir en Google Maps</span>
-                <ExternalLink size={14} strokeWidth={1.8} aria-hidden="true" />
+                <ExternalLink size={13} aria-hidden="true" />
               </a>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="h-[320px] sm:h-[400px] lg:h-full lg:min-h-[420px] overflow-hidden rounded-2xl border border-[#E2DBD0] bg-[#FAF8F5]">
+            <div className="h-[320px] sm:h-[400px] lg:h-full lg:min-h-[420px] overflow-hidden rounded-[20px] border border-[#EAE5DC] bg-white">
               <iframe
-                title="Mapa de Hotel DYD en Villa Díaz Vélez, Necochea"
-                src={hotelData.maps.embedUrl}
+                title="Mapa de DYD Hotel en Villa Díaz Vélez, Necochea"
+                src={MAPS_EMBED_URL}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-full w-full border-0"

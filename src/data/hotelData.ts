@@ -1,199 +1,226 @@
-export type RoomIconKey = 'wifi' | 'tv' | 'sparkles' | 'bath';
+import type { CmsContent, HotelSettings, RoomRecord, SeasonRecord } from '../types/hotel';
 
-export interface RoomCategory {
-  id: string;
-  name: string;
-  capacityLabel: string;
-  bedConfig: string;
-  description: string;
-  images: ReadonlyArray<{
-    src: string;
-    alt: string;
-  }>;
-  amenities: ReadonlyArray<{
-    icon: RoomIconKey;
-    label: string;
-  }>;
-}
-
-export interface WalkingReference {
-  place: string;
-  time: string;
-  detail: string;
-}
-
-export const hotelData = {
-  brandName: 'HOTEL DYD · NECOCHEA',
-  shortName: 'Hotel DYD',
-  locationTag: 'VILLA DÍAZ VÉLEZ · NECOCHEA',
-  hero: {
-    headline: 'A 3 cuadras del mar, en el corazón de Villa Díaz Vélez.',
-    subheadline:
-      'Desayuno incluido todas las mañanas, atención las 24 horas y ubicación estratégica a pasos de la calle 83.',
-    image: '/images/hotel/hero-arquitectura.webp',
-    imageAlt:
-      'Recepción y estar luminoso de Hotel DYD en Villa Díaz Vélez, Necochea',
-  },
-  contact: {
-    address: 'Calle 77 N° 314',
-    neighborhood: 'Villa Díaz Vélez',
-    city: 'Necochea',
-    province: 'Buenos Aires',
-    postalCode: 'B7630',
-    phoneDisplay: '+54 2262 61-4161',
-    phoneHref: 'tel:+542262614161',
-    whatsappNumber: '5492262614161',
-    whatsappDisplay: '+54 2262 61-4161',
-    defaultWhatsappMessage:
-      'Hola Hotel DYD, quisiera consultar disponibilidad y tarifas en Necochea.',
-  },
-  schedule: {
-    checkIn: '12:00 hs',
-    checkOut: '10:30 hs',
-    breakfastHours: '08:00 a 10:30 hs',
-    reception: '24 horas',
-  },
-  maps: {
-    googleMapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Calle+77+314,+Necochea,+Provincia+de+Buenos+Aires,+Argentina',
-    embedUrl:
-      'https://maps.google.com/maps?q=Calle%2077%20314%2C%20Necochea%2C%20Buenos%20Aires%2C%20Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed',
-  },
-  rooms: [
+export const DEFAULT_CMS_CONTENT: CmsContent = {
+  hero_eyebrow: 'VILLA DÍAZ VÉLEZ · NECOCHEA',
+  hero_headline: 'Descanso real a pasos del mar y la Calle 83.',
+  hero_subheadline:
+    'Hospitalidad costera contemporánea con desayuno artesanal cada mañana, atención las 24 horas y tarifa directa sin comisiones.',
+  hero_badge: '★ 4.9 · Tarifa directa sin comisiones',
+  hero_image: '/images/hotel/hero-arquitectura.webp',
+  hero_tabs: [
     {
-      id: 'doble',
-      name: 'Habitación Doble',
-      capacityLabel: 'Hasta 2 huéspedes',
-      bedConfig: 'Matrimonial o Twin',
-      description:
-        'Pensada para parejas o viajes de a dos. Silenciosa, luminosa y con ropa blanca de algodón renovada diariamente.',
-      images: [
-        {
-          src: '/images/hotel/hab-doble.webp',
-          alt: 'Habitación Doble de Hotel DYD con sommier y luz natural',
-        },
-        {
-          src: '/images/hotel/desayuno-editorial.webp',
-          alt: 'Desayuno continental incluido en la estadía',
-        },
-      ],
-      amenities: [
-        { icon: 'wifi', label: 'Wi-Fi en todo el hotel' },
-        { icon: 'tv', label: 'TV pantalla plana' },
-        { icon: 'sparkles', label: 'Ropa blanca incluida' },
-        { icon: 'bath', label: 'Baño privado completo' },
-      ],
+      id: 'suites',
+      code: '01',
+      label: 'Suites',
+      title: 'Habitaciones luminosas',
+      description: 'Ambientes amplios en tonos piedra, ropa blanca de algodón y luz natural.',
+      image: '/images/hotel/hab-doble.webp',
     },
     {
-      id: 'triple',
-      name: 'Habitación Triple',
-      capacityLabel: 'Hasta 3 huéspedes',
-      bedConfig: '1 Matrimonial + 1 Individual',
-      description:
-        'Amplitud real para grupos de tres o familias chicas, con circulación cómoda y buena ventilación natural.',
-      images: [
-        {
-          src: '/images/hotel/hab-triple.webp',
-          alt: 'Habitación Triple luminosa de Hotel DYD en Necochea',
-        },
-        {
-          src: '/images/hotel/hero-arquitectura.webp',
-          alt: 'Áreas comunes y recepción 24 horas de Hotel DYD',
-        },
-      ],
-      amenities: [
-        { icon: 'wifi', label: 'Wi-Fi en todo el hotel' },
-        { icon: 'tv', label: 'TV pantalla plana' },
-        { icon: 'sparkles', label: 'Ropa blanca incluida' },
-        { icon: 'bath', label: 'Baño privado completo' },
-      ],
-    },
-    {
-      id: 'cuadruple',
-      name: 'Habitación Cuádruple / Familiar',
-      capacityLabel: 'Hasta 4 huéspedes',
-      bedConfig: 'Dormitorio + sector integrado',
-      description:
-        'Espacio generoso para familias que buscan comodidad cerca de la playa y el centro comercial de la villa.',
-      images: [
-        {
-          src: '/images/hotel/hab-depto.webp',
-          alt: 'Habitación Cuádruple Familiar de Hotel DYD',
-        },
-        {
-          src: '/images/hotel/desayuno-editorial.webp',
-          alt: 'Desayuno continental diario incluido para la familia',
-        },
-      ],
-      amenities: [
-        { icon: 'wifi', label: 'Wi-Fi en todo el hotel' },
-        { icon: 'tv', label: 'TV pantalla plana' },
-        { icon: 'sparkles', label: 'Ropa blanca incluida' },
-        { icon: 'bath', label: 'Baño privado completo' },
-      ],
-    },
-  ] as ReadonlyArray<RoomCategory>,
-  services: {
-    breakfast: {
-      title: 'Desayuno incluido cada mañana',
-      description:
-        'Café, infusiones, medialunas frescas, tostadas, dulces y jugo servido todos los días de 08:00 a 10:30 hs.',
+      id: 'desayuno',
+      code: '02',
+      label: 'Desayuno',
+      title: 'Desayuno artesanal',
+      description: 'Café de especialidad, medialunas tibias, panificados y frutas cada mañana.',
       image: '/images/hotel/desayuno-editorial.webp',
-      imageAlt: 'Desayuno continental servido en Hotel DYD Necochea',
     },
-    reception24: {
+    {
+      id: 'terraza',
+      code: '03',
+      label: 'Terraza',
+      title: 'Estar y espacios comunes',
+      description: 'Áreas calmas para leer, trabajar con Wi-Fi o planificar el día de playa.',
+      image: '/images/hotel/hero-arquitectura.webp',
+    },
+  ],
+  bento_eyebrow: 'NUESTROS ESPACIOS',
+  bento_title: 'Arquitectura serena pensada para disfrutar Necochea sin apuros.',
+  bento_cards: [
+    {
+      id: 'espacio-1',
+      eyebrow: 'RECEPCIÓN & ESTAR',
+      title: 'Llegar y sentirse en calma desde el primer minuto.',
+      description: 'Atención personalizada las 24 hs en Villa Díaz Vélez, a 3 cuadras de la costa.',
+      image: '/images/hotel/hero-arquitectura.webp',
+    },
+    {
+      id: 'espacio-2',
+      eyebrow: 'DESAYUNADOR',
+      title: 'Mañanas con café recién hecho y panadería fresca.',
+      description: 'Incluido todos los días de 08:00 a 10:30 hs.',
+      image: '/images/hotel/desayuno-editorial.webp',
+    },
+    {
+      id: 'espacio-3',
+      eyebrow: 'FAMILIAS Y PAREJAS',
+      title: 'Suites dobles, triples y departamentos integrados.',
+      description: 'Espacios versátiles con equipamiento real para estadías cortas o de verano.',
+      image: '/images/hotel/hab-depto.webp',
+    },
+  ],
+  services_eyebrow: 'SERVICIOS & HOSPITALIDAD',
+  services_title: 'Lo esencial resuelto con calidez y detalle.',
+  services_list: [
+    {
+      id: 'desayuno',
+      title: 'Desayuno artesanal incluido',
+      description: 'Café, infusiones, medialunas, tostadas, dulces y frutas cada mañana.',
+      icon: 'coffee',
+    },
+    {
+      id: 'recepcion',
       title: 'Recepción las 24 hs',
-      description:
-        'Atención directa en mostrador durante todo el día y la noche para recibirte sin apuros y asistirte en tu estadía.',
+      description: 'Atención presencial permanente para check-in flexible y consultas locales.',
+      icon: 'clock',
     },
-    beachDistance: {
-      title: 'A 3 cuadras de la playa',
-      description:
-        'Caminata directa hacia el mar y la Rambla Municipal sin necesidad de usar el auto.',
+    {
+      id: 'wifi',
+      title: 'Wi-Fi de alta velocidad',
+      description: 'Cobertura estable en habitaciones, salón desayunador y áreas comunes.',
+      icon: 'wifi',
     },
-    calle83: {
-      title: 'A pasos de calle 83',
-      description:
-        'Salida inmediata a restaurantes, cafeterías, heladerías y comercios de la zona peatonal.',
+    {
+      id: 'ubicacion',
+      title: 'A 3 cuadras del mar y Calle 83',
+      description: 'Ubicación caminable hacia balnearios, restaurantes y Parque Miguel Lillo.',
+      icon: 'map',
     },
-    wifi: {
-      title: 'Wi-Fi en todo el hotel',
-      description:
-        'Conexión gratuita y estable en todas las habitaciones y en el salón desayunador.',
+    {
+      id: 'cochera',
+      title: 'Cochera cubierta opcional',
+      description: 'Espacio de estacionamiento sujeto a disponibilidad al momento de reservar.',
+      icon: 'car',
     },
+    {
+      id: 'limpieza',
+      title: 'Ropa blanca y limpieza diaria',
+      description: 'Sábanas de tacto suave, toallones y orden diario de habitaciones.',
+      icon: 'sparkles',
+    },
+  ],
+  gallery_eyebrow: 'GALERÍA',
+  gallery_title: 'Postales de nuestra casa en Villa Díaz Vélez.',
+  gallery_images: [
+    '/images/hotel/hero-arquitectura.webp',
+    '/images/hotel/hab-doble.webp',
+    '/images/hotel/hab-triple.webp',
+    '/images/hotel/hab-depto.webp',
+    '/images/hotel/desayuno-editorial.webp',
+  ],
+  booking_policies:
+    'Check-in desde las 12:00 hs · Check-out hasta las 10:30 hs. Consultá condiciones de cancelación flexible y medios de pago al confirmar por WhatsApp.',
+  footer_tagline:
+    'Hospitalidad costera contemporánea en Villa Díaz Vélez, a pasos de la playa y Calle 83.',
+  extras: [
+    { id: 'cochera', label: 'Cochera cubierta (por noche)', price_ars: 12000 },
+    { id: 'late-checkout', label: 'Late check-out hasta 16 hs', price_ars: 25000 },
+  ],
+};
+
+export const DEFAULT_SETTINGS: HotelSettings = {
+  id: 1,
+  hotel_name: 'DYD',
+  hotel_subtitle: 'HOTEL · NECOCHEA',
+  logo_url: '',
+  favicon_url: '/favicon.svg',
+  whatsapp_number: '+54 9 2262 61-4161',
+  whatsapp_template:
+    'Hola DYD Hotel, quiero consultar disponibilidad para {habitacion} del {checkin} al {checkout} ({noches} noches, {huespedes} huéspedes). Total estimado: {total}.',
+  room_whatsapp_template:
+    'Hola DYD Hotel, quisiera consultar disponibilidad y tarifa para: {habitacion}.',
+  phone: '+54 2262 61-4161',
+  email: 'reservas@hoteldydnecochea.com.ar',
+  address: 'Calle 77 N° 314, Villa Díaz Vélez, Necochea, Buenos Aires',
+  checkin_time: '12:00 hs',
+  checkout_time: '10:30 hs',
+  google_maps_url:
+    'https://www.google.com/maps/search/?api=1&query=Calle+77+314,+Necochea,+Provincia+de+Buenos+Aires,+Argentina',
+  instagram_url: 'https://instagram.com/',
+  hero_highlight: DEFAULT_CMS_CONTENT.hero_headline,
+  active_currency: 'ARS',
+  show_prices: true,
+  cms_content: DEFAULT_CMS_CONTENT,
+};
+
+export const DEFAULT_ROOMS: RoomRecord[] = [
+  {
+    id: 'doble',
+    nombre: 'Habitación Doble',
+    slug: 'habitacion-doble',
+    descripcion:
+      'Pensada para parejas o viajes de a dos. Silenciosa, luminosa y con ropa blanca de algodón renovada diariamente.',
+    capacidad_personas: 2,
+    metros_cuadrados: 22,
+    configuracion_camas: 'Matrimonial o Twin',
+    precio_noche_ars: 75000,
+    precio_noche_usd: 65,
+    amenities: ['Desayuno artesanal incluido', 'Wi-Fi', 'TV pantalla plana', 'Baño privado', 'Ropa blanca'],
+    imagenes: ['/images/hotel/hab-doble.webp', '/images/hotel/desayuno-editorial.webp'],
+    estado: 'disponible',
+    orden: 1,
   },
-  walkingReferences: [
-    {
-      place: 'Playa y Rambla Municipal',
-      time: '4 min caminando',
-      detail: '3 cuadras directas hacia la costa y bajada a los balnearios.',
-    },
-    {
-      place: 'Peatonal Calle 83',
-      time: '2 min caminando',
-      detail: 'Centro comercial y gastronómico de Villa Díaz Vélez.',
-    },
-    {
-      place: 'Parque Miguel Lillo',
-      time: '12 min caminando',
-      detail: 'Bosque costero de pinos y eucaliptos frente al mar.',
-    },
-  ] as ReadonlyArray<WalkingReference>,
-} as const;
+  {
+    id: 'triple',
+    nombre: 'Habitación Triple',
+    slug: 'habitacion-triple',
+    descripcion:
+      'Amplitud real para grupos de tres o familias chicas, con circulación cómoda y buena ventilación natural.',
+    capacidad_personas: 3,
+    metros_cuadrados: 28,
+    configuracion_camas: '1 Matrimonial + 1 Individual',
+    precio_noche_ars: 98000,
+    precio_noche_usd: 85,
+    amenities: ['Desayuno artesanal incluido', 'Wi-Fi', 'TV pantalla plana', 'Baño privado', 'Calefacción'],
+    imagenes: ['/images/hotel/hab-triple.webp', '/images/hotel/hero-arquitectura.webp'],
+    estado: 'disponible',
+    orden: 2,
+  },
+  {
+    id: 'cuadruple',
+    nombre: 'Habitación Cuádruple / Familiar',
+    slug: 'habitacion-cuadruple-familiar',
+    descripcion:
+      'Espacio generoso para familias que buscan comodidad cerca de la playa y el centro comercial de la villa.',
+    capacidad_personas: 4,
+    metros_cuadrados: 38,
+    configuracion_camas: 'Dormitorio + sector integrado',
+    precio_noche_ars: 125000,
+    precio_noche_usd: 110,
+    amenities: ['Desayuno artesanal incluido', 'Wi-Fi', 'TV pantalla plana', 'Baño privado', 'Frigobar'],
+    imagenes: ['/images/hotel/hab-depto.webp', '/images/hotel/desayuno-editorial.webp'],
+    estado: 'disponible',
+    orden: 3,
+  },
+];
 
-export function buildWhatsappUrl(message: string): string {
-  return `https://wa.me/${hotelData.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
-}
+export const DEFAULT_SEASONS: SeasonRecord[] = [
+  {
+    id: 'temporada-alta',
+    nombre: 'Temporada Alta Verano',
+    fecha_inicio: '2027-01-01',
+    fecha_fin: '2027-02-28',
+    multiplicador: 1.25,
+    activa: true,
+  },
+];
 
-export function buildAvailabilityMessage(params: {
-  checkIn?: string;
-  checkOut?: string;
-  guests?: number;
-}): string {
-  const { checkIn, checkOut, guests } = params;
-  const parts: string[] = ['Hola Hotel DYD, quisiera consultar disponibilidad en Necochea.'];
-  if (checkIn) parts.push(`Ingreso: ${checkIn}.`);
-  if (checkOut) parts.push(`Salida: ${checkOut}.`);
-  if (guests) parts.push(`Huéspedes: ${guests} ${guests === 1 ? 'persona' : 'personas'}.`);
-  return parts.join(' ');
-}
+export const WALKING_REFERENCES = [
+  {
+    place: 'Playa y Rambla Municipal',
+    time: '4 min caminando',
+    detail: '3 cuadras directas hacia los balnearios de Villa Díaz Vélez.',
+  },
+  {
+    place: 'Peatonal Calle 83',
+    time: '2 min caminando',
+    detail: 'Zona comercial, cafeterías y restaurantes frente al paseo.',
+  },
+  {
+    place: 'Parque Miguel Lillo',
+    time: '12 min caminando',
+    detail: 'Bosque costero de pinos y eucaliptos frente al mar.',
+  },
+] as const;
+
+export const MAPS_EMBED_URL =
+  'https://maps.google.com/maps?q=Calle%2077%20314%2C%20Necochea%2C%20Buenos%20Aires%2C%20Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed';
