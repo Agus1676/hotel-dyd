@@ -88,7 +88,7 @@ export function QuoteBar() {
 
   return (
     <section id="cotizador" className="relative z-20 -mt-12 pb-10 sm:-mt-14 sm:pb-14">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
         <div className="rounded-2xl border border-[#EAE5DC] bg-white p-4 shadow-[0_20px_50px_rgba(24,26,27,0.08)] sm:p-6">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end lg:gap-3.5">
             <label className="lg:col-span-3 rounded-xl border border-[#EAE5DC] bg-[#FAF8F5] px-3.5 py-2.5">

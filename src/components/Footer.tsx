@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[#EAE5DC] bg-[#181A1B] text-[#FAF8F5] pb-20 md:pb-0">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center">
           <div className="md:col-span-5">
             <p className="font-serif text-2xl font-semibold text-white">

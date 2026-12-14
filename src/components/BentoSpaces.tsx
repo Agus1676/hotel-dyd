@@ -6,7 +6,7 @@ export function BentoSpaces() {
 
   return (
     <section className="py-12 sm:py-16 lg:py-20 bg-[#FAF8F5]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C8A97E]">
             {cms.bento_eyebrow}

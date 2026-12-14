@@ -25,7 +25,7 @@ export function ServicesSection() {
 
   return (
     <section id="servicios" className="scroll-mt-16 border-t border-[#EAE5DC] bg-[#FAF8F5] py-14 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C8A97E]">
             {cms.services_eyebrow}

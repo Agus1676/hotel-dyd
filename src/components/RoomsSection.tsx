@@ -141,7 +141,7 @@ export function RoomsSection() {
 
   return (
     <section id="habitaciones" className="scroll-mt-16 border-t border-[#EAE5DC] bg-white py-14 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C8A97E]">

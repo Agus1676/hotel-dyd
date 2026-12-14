@@ -57,7 +57,7 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 h-16 border-b border-[#EAE5DC] bg-[#FAF8F5]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between px-4 sm:px-8 lg:px-12">
           {/* Left: Typographic Brand Logo */}
           <a href="#inicio" className="flex items-center gap-2.5">
             {settings.logo_url ? (
