@@ -29,7 +29,6 @@ export function RoomEditorModal({ room, nextOrder, onClose, onSaved }: RoomEdito
   const [slug, setSlug] = useState(room?.slug ?? '');
   const [descripcion, setDescripcion] = useState(room?.descripcion ?? '');
   const [capacidad, setCapacidad] = useState<number>(room?.capacidad_personas ?? 2);
-  const [metros, setMetros] = useState<number>(room?.metros_cuadrados ?? 24);
   const [camas, setCamas] = useState(room?.configuracion_camas ?? 'Matrimonial o Twin');
   const [precioArs, setPrecioArs] = useState<string>(String(room?.precio_noche_ars ?? 75000));
   const [precioUsd, setPrecioUsd] = useState<string>(
@@ -136,7 +135,7 @@ export function RoomEditorModal({ room, nextOrder, onClose, onSaved }: RoomEdito
         slug: (slug || toSlug(nombre)).trim(),
         descripcion: descripcion.trim(),
         capacidad_personas: Number(capacidad) || 2,
-        metros_cuadrados: Number(metros) || 24,
+        metros_cuadrados: room?.metros_cuadrados ?? 24,
         configuracion_camas: camas.trim(),
         precio_noche_ars: Number(precioArs) || 0,
         precio_noche_usd: precioUsd.trim() ? Number(precioUsd) : null,
