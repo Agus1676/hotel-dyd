@@ -145,17 +145,21 @@ export const DEFAULT_SETTINGS: HotelSettings = {
 export const DEFAULT_ROOMS: RoomRecord[] = [
   {
     id: 'doble',
-    nombre: 'Habitación Doble',
+    nombre: 'Habitación Matrimonial',
     slug: 'habitacion-doble',
     descripcion:
-      'Pensada para parejas o viajes de a dos. Silenciosa, luminosa y con ropa blanca de algodón renovada diariamente.',
+      'Luminosa habitación matrimonial con salida a patio balcón, TV pantalla plana, calefacción, ventilador, ropa blanca y baño privado completo.',
     capacidad_personas: 2,
     metros_cuadrados: 22,
-    configuracion_camas: 'Matrimonial o Twin',
+    configuracion_camas: '1 Cama Matrimonial',
     precio_noche_ars: 75000,
     precio_noche_usd: 65,
-    amenities: ['Desayuno artesanal incluido', 'Wi-Fi', 'TV pantalla plana', 'Baño privado', 'Ropa blanca'],
-    imagenes: ['/images/hotel/hab-doble.webp', '/images/hotel/desayuno-editorial.webp'],
+    amenities: ['Desayuno artesanal incluido', 'Wi-Fi', 'TV pantalla plana', 'Baño privado', 'Calefacción'],
+    imagenes: [
+      '/images/hotel/matrimonial-1.jpg',
+      '/images/hotel/matrimonial-2.jpg',
+      '/images/hotel/matrimonial-bano.jpg',
+    ],
     estado: 'disponible',
     orden: 1,
   },
