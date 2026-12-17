@@ -133,6 +133,8 @@ export function QuoteBar() {
                 <option value={2}>2 personas</option>
                 <option value={3}>3 personas</option>
                 <option value={4}>4 personas</option>
+                <option value={5}>5 personas</option>
+                <option value={6}>6 personas</option>
               </select>
             </label>
 

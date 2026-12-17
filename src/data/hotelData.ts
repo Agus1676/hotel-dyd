@@ -191,6 +191,26 @@ export const DEFAULT_ROOMS: RoomRecord[] = [
     estado: 'disponible',
     orden: 3,
   },
+  {
+    id: 'sextuple',
+    nombre: 'Habitación Séxtuple',
+    slug: 'habitacion-sextuple',
+    descripcion:
+      'Unidad amplia en dos ambientes comunicados ideal para familias numerosas o grupos. Cuenta con 1 cama matrimonial + 4 individuales, TV, calefacción, ventilador y baño privado.',
+    capacidad_personas: 6,
+    metros_cuadrados: 45,
+    configuracion_camas: '1 Matrimonial + 4 Individuales',
+    precio_noche_ars: 165000,
+    precio_noche_usd: 145,
+    amenities: ['Desayuno artesanal incluido', 'Wi-Fi', 'TV pantalla plana', 'Baño privado', 'Calefacción'],
+    imagenes: [
+      '/images/hotel/sextuple-1.jpg',
+      '/images/hotel/sextuple-2.jpg',
+      '/images/hotel/sextuple-bano.jpg',
+    ],
+    estado: 'disponible',
+    orden: 4,
+  },
 ];
 
 export const DEFAULT_SEASONS: SeasonRecord[] = [
