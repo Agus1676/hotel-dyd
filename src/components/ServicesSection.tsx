@@ -24,7 +24,7 @@ export function ServicesSection() {
   const { cms } = useHotelData();
 
   return (
-    <section id="servicios" className="scroll-mt-16 border-t border-[#EAE5DC] bg-[#FAF8F5] py-14 sm:py-20">
+    <section id="servicios" className="scroll-mt-16 border-t border-[#EAE5DC] bg-[#FAF8F5] py-10 sm:py-14">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C8A97E]">
@@ -35,11 +35,11 @@ export function ServicesSection() {
           </h2>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cms.services_list.map((service) => (
             <article
               key={service.id}
-              className="rounded-2xl border border-[#EAE5DC] bg-white p-6"
+              className="rounded-2xl border border-[#EAE5DC] bg-white p-5"
             >
               <ServiceIcon icon={service.icon} />
               <h3 className="mt-4 text-base font-semibold text-[#181A1B]">{service.title}</h3>

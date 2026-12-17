@@ -104,9 +104,6 @@ export const DEFAULT_CMS_CONTENT: CmsContent = {
     '/images/hotel/patio-arriba.jpg',
     '/images/hotel/recepcion-real.jpg',
     '/images/hotel/desayunador-real.jpg',
-    '/images/hotel/matrimonial-1.jpg',
-    '/images/hotel/quintuple-1.jpg',
-    '/images/hotel/sextuple-1.jpg',
   ],
   booking_policies:
     'Check-in desde las 12:00 hs · Check-out hasta las 10:30 hs. Consultá condiciones de cancelación flexible y medios de pago al confirmar por WhatsApp.',
@@ -165,6 +162,22 @@ export const DEFAULT_ROOMS: RoomRecord[] = [
     orden: 1,
   },
   {
+    id: 'triple',
+    nombre: 'Habitación Triple',
+    slug: 'habitacion-triple',
+    descripcion:
+      'Cómoda habitación triple con 1 cama matrimonial y 1 cama individual, TV pantalla plana, ventilador, calefacción, ropa blanca y baño privado completo.',
+    capacidad_personas: 3,
+    metros_cuadrados: 28,
+    configuracion_camas: '1 Matrimonial + 1 Individual',
+    precio_noche_ars: 98000,
+    precio_noche_usd: 85,
+    amenities: ['Desayuno artesanal incluido', 'Wi-Fi', 'TV pantalla plana', 'Baño privado', 'Calefacción'],
+    imagenes: ['/images/hotel/triple-1.jpg', '/images/hotel/triple-bano.jpg'],
+    estado: 'disponible',
+    orden: 2,
+  },
+  {
     id: 'quintuple',
     nombre: 'Habitación Quíntuple',
     slug: 'habitacion-quintuple',
@@ -182,7 +195,7 @@ export const DEFAULT_ROOMS: RoomRecord[] = [
       '/images/hotel/quintuple-bano.jpg',
     ],
     estado: 'disponible',
-    orden: 2,
+    orden: 3,
   },
   {
     id: 'sextuple',
@@ -202,7 +215,7 @@ export const DEFAULT_ROOMS: RoomRecord[] = [
       '/images/hotel/sextuple-bano.jpg',
     ],
     estado: 'disponible',
-    orden: 3,
+    orden: 4,
   },
 ];
 
