@@ -55,7 +55,17 @@ export function Footer() {
         </div>
 
         <div className="mt-8 border-t border-white/10 pt-5 flex flex-col gap-2 text-xs text-[#FAF8F5]/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {settings.hotel_name} Hotel Necochea.</p>
+          <p>
+            © {new Date().getFullYear()} {settings.hotel_name} Hotel Necochea ·{' '}
+            <a
+              href="https://agustinpollan.vercel.app/#"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#C8A97E] hover:underline"
+            >
+              Desarrollado por Agustin Pollan
+            </a>
+          </p>
           <p>
             Check-in: {settings.checkin_time} · Check-out: {settings.checkout_time}
           </p>
