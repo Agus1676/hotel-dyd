@@ -61,7 +61,7 @@ export const DEFAULT_CMS_CONTENT: CmsContent = {
   rooms_eyebrow: 'HABITACIONES & TARIFAS',
   rooms_title: 'Categorías para parejas y familias',
   rooms_subtitle:
-    'Deslizá en celular para comparar categorías. Desayuno artesanal y ropa blanca incluidos.',
+    'Hacé clic en cualquier habitación para ver todas sus fotos y equipamiento. Desayuno diario y ropa blanca incluidos.',
   services_eyebrow: 'SERVICIOS & HOSPITALIDAD',
   services_title: 'Lo esencial resuelto con calidez y detalle.',
   services_list: [
