@@ -163,7 +163,7 @@ export function RoomsSection() {
             ))}
           </div>
         ) : (
-          <div className="no-scrollbar mt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-5 md:overflow-visible md:pb-0">
+          <div className="no-scrollbar mt-8 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0">
             {visibleRooms.map((room) => (
               <RoomCard key={room.id} room={room} />
             ))}

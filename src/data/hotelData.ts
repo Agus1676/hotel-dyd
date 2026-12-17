@@ -192,6 +192,26 @@ export const DEFAULT_ROOMS: RoomRecord[] = [
     orden: 3,
   },
   {
+    id: 'quintuple',
+    nombre: 'Habitación Quíntuple',
+    slug: 'habitacion-quintuple',
+    descripcion:
+      'Amplia habitación familiar en dos ambientes comunicados con excelente luz natural. Cuenta con 1 cama matrimonial + 3 individuales, TV, ventilador, calefacción y baño privado.',
+    capacidad_personas: 5,
+    metros_cuadrados: 40,
+    configuracion_camas: '1 Matrimonial + 3 Individuales',
+    precio_noche_ars: 148000,
+    precio_noche_usd: 130,
+    amenities: ['Desayuno artesanal incluido', 'Wi-Fi', 'TV pantalla plana', 'Baño privado', 'Calefacción'],
+    imagenes: [
+      '/images/hotel/quintuple-1.jpg',
+      '/images/hotel/quintuple-2.jpg',
+      '/images/hotel/quintuple-bano.jpg',
+    ],
+    estado: 'disponible',
+    orden: 4,
+  },
+  {
     id: 'sextuple',
     nombre: 'Habitación Séxtuple',
     slug: 'habitacion-sextuple',
@@ -209,7 +229,7 @@ export const DEFAULT_ROOMS: RoomRecord[] = [
       '/images/hotel/sextuple-bano.jpg',
     ],
     estado: 'disponible',
-    orden: 4,
+    orden: 5,
   },
 ];
 
