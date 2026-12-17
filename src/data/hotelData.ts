@@ -58,6 +58,10 @@ export const DEFAULT_CMS_CONTENT: CmsContent = {
       image: '/images/hotel/patio-arriba.jpg',
     },
   ],
+  rooms_eyebrow: 'HABITACIONES & TARIFAS',
+  rooms_title: 'Categorías para parejas y familias',
+  rooms_subtitle:
+    'Deslizá en celular para comparar categorías. Desayuno artesanal y ropa blanca incluidos.',
   services_eyebrow: 'SERVICIOS & HOSPITALIDAD',
   services_title: 'Lo esencial resuelto con calidez y detalle.',
   services_list: [
@@ -104,6 +108,26 @@ export const DEFAULT_CMS_CONTENT: CmsContent = {
     '/images/hotel/patio-arriba.jpg',
     '/images/hotel/recepcion-real.jpg',
     '/images/hotel/desayunador-real.jpg',
+  ],
+  location_eyebrow: 'UBICACIÓN',
+  location_subtitle:
+    'En Villa Díaz Vélez, a pasos de la playa y de la peatonal comercial de la Calle 83.',
+  walking_references: [
+    {
+      place: 'Playa y Rambla Municipal',
+      time: '4 min caminando',
+      detail: '3 cuadras directas hacia los balnearios de Villa Díaz Vélez.',
+    },
+    {
+      place: 'Peatonal Calle 83',
+      time: '2 min caminando',
+      detail: 'Zona comercial, cafeterías y restaurantes frente al paseo.',
+    },
+    {
+      place: 'Parque Miguel Lillo',
+      time: '12 min caminando',
+      detail: 'Bosque costero de pinos y eucaliptos frente al mar.',
+    },
   ],
   booking_policies:
     'Check-in desde las 12:00 hs · Check-out hasta las 10:30 hs. Consultá condiciones de cancelación flexible y medios de pago al confirmar por WhatsApp.',

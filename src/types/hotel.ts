@@ -32,6 +32,12 @@ export interface ExtraOptionItem {
   price_ars: number;
 }
 
+export interface WalkingReferenceItem {
+  place: string;
+  time: string;
+  detail: string;
+}
+
 export interface CmsContent {
   hero_eyebrow: string;
   hero_headline: string;
@@ -42,12 +48,18 @@ export interface CmsContent {
   bento_eyebrow: string;
   bento_title: string;
   bento_cards: BentoCardItem[];
+  rooms_eyebrow: string;
+  rooms_title: string;
+  rooms_subtitle: string;
   services_eyebrow: string;
   services_title: string;
   services_list: ServiceCmsItem[];
   gallery_eyebrow: string;
   gallery_title: string;
   gallery_images: string[];
+  location_eyebrow: string;
+  location_subtitle: string;
+  walking_references: WalkingReferenceItem[];
   booking_policies: string;
   footer_tagline: string;
   extras: ExtraOptionItem[];

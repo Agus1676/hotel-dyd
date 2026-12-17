@@ -59,6 +59,23 @@ export function MediaPage() {
     }
   };
 
+  const handleReplaceBentoPhoto = async (index: number, file: File) => {
+    setUploadingKey(`bento-${index}`);
+    try {
+      const url = await uploadSingleToStorage(file, 'bento');
+      setDraft((prev) => {
+        const cards = [...prev.bento_cards];
+        cards[index] = { ...cards[index], image: url };
+        return { ...prev, bento_cards: cards };
+      });
+      showToast('Imagen de espacio actualizada');
+    } catch {
+      showToast('Error al subir imagen', 'error');
+    } finally {
+      setUploadingKey(null);
+    }
+  };
+
   const handleAddGalleryFiles = async (files: FileList) => {
     setUploadingKey('gallery');
     try {
@@ -120,7 +137,7 @@ export function MediaPage() {
             Gestor Multimedia
           </h1>
           <p className="mt-1 text-sm text-[#5C6266]">
-            Subí fotos con conversión automática a WebP para el Hero, pestañas y galería general.
+            Subí o reemplazá fotos con conversión automática a WebP para Hero, Espacios y Galería.
           </p>
         </div>
 
@@ -174,6 +191,33 @@ export function MediaPage() {
                     accept="image/*"
                     className="sr-only"
                     onChange={(e) => e.target.files?.[0] && void handleReplaceTabPhoto(idx, e.target.files[0])}
+                  />
+                </label>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Bento Spaces Photos */}
+      <div className="rounded-2xl border border-[#EAE5DC] bg-white p-5 sm:p-6 space-y-5">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-[#181A1B]">
+          Fotos de &quot;Nuestros Espacios&quot;
+        </h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {draft.bento_cards.map((card, idx) => (
+            <div key={card.id} className="overflow-hidden rounded-xl border border-[#EAE5DC] bg-[#FAF8F5]">
+              <img src={card.image} alt={card.title} className="aspect-[16/10] w-full object-cover" />
+              <div className="p-3 flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold truncate">{card.eyebrow}</span>
+                <label className="cursor-pointer shrink-0 inline-flex items-center gap-1 rounded-full bg-[#181A1B] px-3 py-1 text-[11px] font-semibold text-white">
+                  <Upload size={11} />
+                  <span>{uploadingKey === `bento-${idx}` ? '...' : 'Cambiar'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    onChange={(e) => e.target.files?.[0] && void handleReplaceBentoPhoto(idx, e.target.files[0])}
                   />
                 </label>
               </div>

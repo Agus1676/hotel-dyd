@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bath, Check, ChevronLeft, ChevronRight, Maximize2, Sparkles, Tv, Users, Wifi } from 'lucide-react';
+import { Bath, Check, ChevronLeft, ChevronRight, Sparkles, Tv, Users, Wifi } from 'lucide-react';
 import { useHotelData } from '../context/HotelDataContext';
 import type { RoomRecord } from '../types/hotel';
 import { WhatsappIcon } from './WhatsappIcon';
@@ -78,14 +78,10 @@ function RoomCard({ room }: { room: RoomRecord }) {
         </div>
 
         <div className="p-5 sm:p-6">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#5C6266]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#5C6266]">
             <span className="inline-flex items-center gap-1 text-[#181A1B] font-semibold">
               <Users size={13} className="text-[#C8A97E]" aria-hidden="true" />
               Hasta {room.capacidad_personas}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Maximize2 size={12} className="text-[#C8A97E]" aria-hidden="true" />
-              {room.metros_cuadrados} m²
             </span>
             <span>{room.configuracion_camas}</span>
           </div>
@@ -136,7 +132,7 @@ function RoomCard({ room }: { room: RoomRecord }) {
 }
 
 export function RoomsSection() {
-  const { rooms, loading } = useHotelData();
+  const { rooms, cms, loading } = useHotelData();
   const visibleRooms = rooms.filter((r) => r.estado !== 'pausada');
 
   return (
@@ -145,14 +141,14 @@ export function RoomsSection() {
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C8A97E]">
-              HABITACIONES & TARIFAS
+              {cms.rooms_eyebrow}
             </p>
             <h2 className="mt-2 font-serif text-3xl font-medium text-[#181A1B] sm:text-4xl">
-              Categorías para parejas y familias
+              {cms.rooms_title}
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#5C6266]">
-            Deslizá en celular para comparar categorías. Desayuno artesanal y ropa blanca incluidos.
+            {cms.rooms_subtitle}
           </p>
         </div>
 

@@ -90,6 +90,10 @@ export function HotelDataProvider({ children }: { children: ReactNode }) {
         Array.isArray(raw.gallery_images) && raw.gallery_images.length > 0
           ? raw.gallery_images
           : DEFAULT_CMS_CONTENT.gallery_images,
+      walking_references:
+        Array.isArray(raw.walking_references) && raw.walking_references.length > 0
+          ? raw.walking_references
+          : DEFAULT_CMS_CONTENT.walking_references,
       extras:
         Array.isArray(raw.extras) && raw.extras.length > 0
           ? raw.extras

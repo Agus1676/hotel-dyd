@@ -1,9 +1,9 @@
 import { ExternalLink, Footprints, MapPin } from 'lucide-react';
 import { useHotelData } from '../context/HotelDataContext';
-import { MAPS_EMBED_URL, WALKING_REFERENCES } from '../data/hotelData';
+import { MAPS_EMBED_URL } from '../data/hotelData';
 
 export function LocationSection() {
-  const { settings } = useHotelData();
+  const { settings, cms } = useHotelData();
 
   return (
     <section id="ubicacion" className="scroll-mt-16 border-t border-[#EAE5DC] bg-[#FAF8F5] py-10 sm:py-14">
@@ -12,17 +12,17 @@ export function LocationSection() {
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C8A97E]">
-                UBICACIÓN
+                {cms.location_eyebrow}
               </p>
               <h2 className="mt-2 font-serif text-3xl font-medium text-[#181A1B] sm:text-4xl">
                 {settings.address}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#5C6266]">
-                En Villa Díaz Vélez, a pasos de la playa y de la peatonal comercial de la Calle 83.
+                {cms.location_subtitle}
               </p>
 
               <ul className="mt-6 divide-y divide-[#EAE5DC] border-y border-[#EAE5DC]">
-                {WALKING_REFERENCES.map((ref) => (
+                {cms.walking_references.map((ref) => (
                   <li key={ref.place} className="flex items-start justify-between gap-4 py-4">
                     <div>
                       <p className="text-sm font-semibold text-[#181A1B]">{ref.place}</p>
